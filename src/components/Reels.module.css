@@ -1,0 +1,109 @@
+.reelsSection {
+    background: transparent;
+    padding-bottom: 5rem;
+}
+
+.scrollContainer {
+    width: 100%;
+    overflow-x: auto;
+    padding: 2rem 0;
+    cursor: grab;
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+.scrollContainer::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari and Opera */
+}
+
+.reelsTrack {
+    display: flex;
+    gap: 2rem;
+    padding: 0 1rem;
+    width: max-content;
+}
+
+.reelContainer {
+    width: 320px;
+    flex-shrink: 0;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reelContainer:hover {
+    transform: translateY(-10px);
+}
+
+.imageWrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9/16;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.imageWrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.reelContainer:hover .imageWrapper img {
+    transform: scale(1.05);
+}
+
+.playIcon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(45, 8, 8, 0.6);
+    backdrop-filter: blur(10px);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--gold);
+    opacity: 0.8;
+    transition: all 0.3s ease;
+}
+
+.reelContainer:hover .playIcon {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+    background: var(--burgundy);
+}
+
+.reelInfo {
+    margin-top: 1.5rem;
+}
+
+.reelTitle {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.reelViews {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--gold);
+    font-weight: 500;
+}
+
+@media (max-width: 768px) {
+    .reelContainer {
+        width: 260px;
+    }
+}
