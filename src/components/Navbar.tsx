@@ -28,8 +28,8 @@ export default function Navbar() {
 
                 <div className={`${styles.navLinks} ${isOpen ? styles.active : ''}`}>
                     <Link href="/" onClick={() => setIsOpen(false)}>Home</Link>
-                    <Link href="/#work" onClick={() => setIsOpen(false)}>Our Work</Link>
-                    <Link href="/#about" onClick={() => setIsOpen(false)}>About</Link>
+                    <Link href="/#about" onClick={() => setIsOpen(false)}>Vision</Link>
+                    <Link href="/#partners" onClick={() => setIsOpen(false)}>Partners</Link>
                     <Link href="/#gallery" onClick={() => setIsOpen(false)}>Gallery</Link>
                     <Link href="/#testimonials" onClick={() => setIsOpen(false)}>Testimonials</Link>
                     <div className={styles.ctaWrapper}>

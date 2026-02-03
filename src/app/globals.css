@@ -137,9 +137,11 @@ img {
 
 /* Utilities */
 .container {
-  max-width: 1200px;
+  max-width: 100%;
+  /* Full width to remove corner spaces */
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 2rem;
+  /* Balanced padding */
   width: 100%;
   position: relative;
   z-index: 1;

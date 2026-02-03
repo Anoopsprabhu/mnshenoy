@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import { Playfair_Display, Montserrat, Allura } from 'next/font/google';
 import './globals.css';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
+import LayoutWrapper from '@/components/LayoutWrapper';
 import ScrollReveal from '@/components/ScrollReveal';
 
 const playfair = Playfair_Display({
@@ -40,9 +39,7 @@ export default function RootLayout({
     <html lang="en" className={`${playfair.variable} ${allura.variable} ${montserrat.variable}`}>
       <body>
         <ScrollReveal />
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
+        <LayoutWrapper>{children}</LayoutWrapper>
       </body>
     </html>
   );

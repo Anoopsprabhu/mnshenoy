@@ -1,50 +1,66 @@
+"use client";
+
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import styles from './Hero.module.css';
 import { ArrowRight, TrendingUp } from 'lucide-react';
 
 export default function Hero() {
+    // Use empty initial state to prevent flash of old/default image
+    const [heroImage, setHeroImage] = useState('');
+
+    useEffect(() => {
+        fetchHeroImage();
+    }, []);
+
+    const fetchHeroImage = async () => {
+        try {
+            const res = await fetch('/api/settings');
+            const data = await res.json();
+            if (data.success && data.data.heroImage) {
+                // Append timestamp to force cache refresh
+                setHeroImage(`${data.data.heroImage}?t=${new Date().getTime()}`);
+            }
+        } catch (error) {
+            console.error('Error fetching hero image:', error);
+        }
+    };
+
     return (
         <section className={styles.hero}>
             <div className={styles.cityscape}></div>
             <div className={`container ${styles.grid}`}>
                 <div className={styles.content}>
-                    <div className={styles.brandName}>M.N.Shenoy</div>
-                    <div className={styles.tagline}>Finance · Real Estate · Business</div>
-
-                    <h1 className={styles.title}>
+                    <h1 className={`${styles.title} reveal`} style={{ transitionDelay: '0.3s' }}>
                         Building Legacies,<br />
                         Creating Wealth
                     </h1>
 
-                    <p className={styles.subtitle}>
+                    <p className={`${styles.subtitle} reveal`} style={{ transitionDelay: '0.4s' }}>
                         Premium financial services, exclusive real estate opportunities, and strategic business consultation.
                         Where expertise meets excellence, and your vision becomes reality.
                     </p>
 
-                    <div className={styles.actions}>
+                    <div className={`${styles.actions} reveal`} style={{ transitionDelay: '0.5s' }}>
                         <Link href="/contact" className="btn btn-accent">
                             Start Your Journey <ArrowRight size={20} />
-                        </Link>
-                        <Link href="#work" className="btn btn-secondary">
-                            <TrendingUp size={20} /> Our Work
                         </Link>
                     </div>
                 </div>
 
-                <div className={styles.photoContainer}>
+                <div className={`${styles.photoContainer} reveal`} style={{ transitionDelay: '0.6s' }}>
                     <div className={styles.photoWrapper}>
                         <img
-                            src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=800"
+                            src={heroImage}
                             alt="M.N. Shenoy"
                             className={styles.portrait}
                         />
-                        <div className={styles.photoFrame}></div>
+
                     </div>
                 </div>
             </div>
 
-            <div className={styles.decorLine}></div>
-            <div className={styles.decorLine}></div>
+            {/* Decor lines removed */}
 
             <div className={styles.scrollIndicator}>
                 Discover More

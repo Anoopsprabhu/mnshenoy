@@ -20,6 +20,11 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    width: 100%;
+    max-width: 100% !important;
+    /* Force full width */
+    padding: 0 4rem;
+    /* Add specific padding for the navbar edges */
 }
 
 .logo {

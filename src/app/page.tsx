@@ -1,6 +1,6 @@
 import Hero from '@/components/Hero';
-import Brands from '@/components/Brands';
 import About from '@/components/About';
+import Partners from '@/components/Brands';
 import Reels from '@/components/Reels';
 import Gallery from '@/components/Gallery';
 import Testimonials from '@/components/Testimonials';
@@ -10,8 +10,8 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Brands />
       <About />
+      <Partners />
       <Reels />
       <Gallery />
       <Testimonials />

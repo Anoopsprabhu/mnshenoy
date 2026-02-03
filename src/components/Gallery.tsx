@@ -1,37 +1,103 @@
+"use client";
+
+import { useEffect, useState } from 'react';
 import styles from './Gallery.module.css';
+import { GalleryImage } from '@/types';
+import { motion, Variants } from 'framer-motion';
 
 export default function Gallery() {
-    const images = [
-        { id: 1, url: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80&w=800", title: "Luxury Estate" },
-        { id: 2, url: "https://images.unsplash.com/photo-1600566753190-17f0bb2a6c3e?auto=format&fit=crop&q=80&w=800", title: "Modern Interior" },
-        { id: 3, url: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80&w=800", title: "Elegant Living" },
-        { id: 4, url: "https://images.unsplash.com/photo-1600585154526-990dcea4db0d?auto=format&fit=crop&q=80&w=800", title: "Private Villa" },
-        { id: 5, url: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&q=80&w=800", title: "Mansion Gathers" },
-        { id: 6, url: "https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?auto=format&fit=crop&q=80&w=800", title: "Urban Penthouse" },
-    ];
+    const [images, setImages] = useState<GalleryImage[]>([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        fetchGallery();
+    }, []);
+
+    const fetchGallery = async () => {
+        try {
+            const res = await fetch('/api/gallery');
+            const data = await res.json();
+            if (data.success && data.data) {
+                setImages(data.data);
+            }
+        } catch (error) {
+            console.error('Error fetching gallery:', error);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const staggerContainer: Variants = {
+        hidden: { opacity: 0 },
+        visible: {
+            opacity: 1,
+            transition: {
+                staggerChildren: 0.15
+            }
+        }
+    };
+
+    const itemVariant: Variants = {
+        hidden: { opacity: 0, scale: 0.8 },
+        visible: {
+            opacity: 1,
+            scale: 1,
+            transition: { duration: 0.5, ease: "backOut" }
+        }
+    };
 
     return (
         <section id="gallery" className={`section ${styles.gallerySection}`}>
             <div className="container">
-                <div className="section-header reveal">
+                <motion.div
+                    className="section-header"
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6 }}
+                >
                     <span className="section-subtitle">Portfolio</span>
-                    <h2 className="section-title">Gallery Of Work</h2>
+                    <h2 className="section-title">Our Gallery</h2>
                     <p style={{ color: 'var(--cream-dark)' }}>
                         A showcase of premium properties and successful financial strategies delivered by M.N. Shenoy.
                     </p>
-                </div>
+                </motion.div>
 
-                <div className={styles.galleryGrid}>
-                    {images.map((item, index) => (
-                        <div key={item.id} className={`${styles.galleryItem} reveal`} style={{ transitionDelay: `${index * 0.1}s` }}>
-                            <img src={item.url} alt={item.title} className={styles.image} />
-                            <div className={styles.overlay}>
-                                <span className={styles.itemTitle}>{item.title}</span>
-                            </div>
-                        </div>
-                    ))}
-                </div>
+                {loading ? (
+                    <div style={{ textAlign: 'center', padding: '3rem', color: 'var(--cream-dark)' }}>
+                        Loading gallery...
+                    </div>
+                ) : (
+                    <motion.div
+                        className={styles.galleryGrid}
+                        variants={staggerContainer}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true, margin: "-100px" }}
+                    >
+                        {images.map((item, index) => (
+                            <motion.div
+                                key={item.id}
+                                className={styles.galleryItem}
+                                variants={itemVariant}
+                                whileHover={{ scale: 1.03, y: -5 }}
+                            >
+                                <img src={item.imageUrl} alt={item.title} className={styles.image} />
+                                <div className={styles.overlay}>
+                                    <span className={styles.itemTitle}>{item.title}</span>
+                                </div>
+                            </motion.div>
+                        ))}
+                    </motion.div>
+                )}
+
+                {!loading && images.length === 0 && (
+                    <div style={{ textAlign: 'center', padding: '3rem', color: 'var(--cream-dark)' }}>
+                        No gallery images available yet.
+                    </div>
+                )}
             </div>
         </section>
     );
 }
+

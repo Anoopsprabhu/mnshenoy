@@ -50,7 +50,8 @@
     border: 1px solid rgba(255, 255, 255, 0.1);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    min-width: 280px;
+    min-width: 320px;
+    flex: 1;
     position: relative;
     overflow: hidden;
 }
@@ -70,8 +71,15 @@
     border-color: rgba(245, 158, 11, 0.3);
 }
 
-.brand:hover::before {
+.brand:hover::before,
+.brand.active::before {
     opacity: 1;
+}
+
+.brand.active {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    border-color: var(--gold);
 }
 
 .brandName {
@@ -84,10 +92,26 @@
 }
 
 .brandDesc {
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.9);
     font-size: 0.95rem;
     position: relative;
     z-index: 2;
+    margin-top: 1rem;
+    line-height: 1.6;
+    animation: fadeIn 0.5s ease;
+}
+
+.tapHint {
+    color: var(--gold);
+    margin-top: 1rem;
+    font-style: italic;
+    position: relative;
+    z-index: 2;
+    transition: opacity 0.3s;
+}
+
+.brand:hover .tapHint {
+    opacity: 1 !important;
 }
 
 .iconWrapper {

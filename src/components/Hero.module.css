@@ -114,7 +114,8 @@
 .photoWrapper {
     position: relative;
     width: 100%;
-    max-width: 450px;
+    max-width: 650px;
+    /* Increased from 550px */
     aspect-ratio: 4/5;
     z-index: 1;
 }

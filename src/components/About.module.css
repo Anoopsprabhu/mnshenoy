@@ -39,7 +39,8 @@
 
 .imageContainer {
     position: relative;
-    height: 550px;
+    height: 700px;
+    /* Increased from 550px */
     border-radius: var(--radius);
     overflow: hidden;
     box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
@@ -74,7 +75,6 @@
     object-fit: cover;
     border-radius: var(--radius);
     box-shadow: var(--shadow-lg);
-    border: 1px solid var(--border);
 }
 
 .imageContainer:hover img {
@@ -137,7 +137,8 @@
 }
 
 .statItem {
-    padding: 1.5rem;
+    padding: 2.5rem;
+    /* Increased padding for bigger cards */
     background: rgba(245, 241, 232, 0.03);
     backdrop-filter: blur(10px);
     border: 1px solid var(--border);
@@ -159,9 +160,10 @@
 }
 
 .statItem:hover {
-    transform: translateY(-5px);
-    border-color: rgba(245, 158, 11, 0.3);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transform: translateY(-10px) scale(1.05);
+    border-color: var(--gold);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(212, 175, 55, 0.2);
+    background: rgba(245, 241, 232, 0.05);
 }
 
 .statItem:hover::before {
@@ -169,7 +171,8 @@
 }
 
 .statItem h4 {
-    font-size: 3rem;
+    font-size: 3.5rem;
+    /* Increased font size */
     background: var(--gold-gradient);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;

@@ -3,15 +3,49 @@
     padding-bottom: 5rem;
 }
 
+.headerContainer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+    gap: 2rem;
+}
+
+.controls {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.controlBtn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: rgba(45, 8, 8, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.controlBtn:hover {
+    background: var(--burgundy);
+    border-color: var(--gold);
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+}
+
 .scrollContainer {
     width: 100%;
     overflow-x: auto;
-    padding: 2rem 0;
-    cursor: grab;
+    padding: 1rem 0 3rem;
     -ms-overflow-style: none;
-    /* IE and Edge */
     scrollbar-width: none;
-    /* Firefox */
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
 }
 
 .scrollContainer::-webkit-scrollbar {
@@ -19,17 +53,44 @@
     /* Chrome, Safari and Opera */
 }
 
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(calc(-320px * (var(--items-count, 10))));
+    }
+}
+
+/* Fallback simple animation if count is unknown */
+@keyframes infiniteScroll {
+    from {
+        transform: translateX(-33.33%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
 .reelsTrack {
     display: flex;
     gap: 2rem;
     padding: 0 1rem;
     width: max-content;
+    animation: infiniteScroll 30s linear infinite;
+}
+
+.reelsTrack:hover {
+    animation-play-state: paused;
 }
 
 .reelContainer {
     width: 320px;
     flex-shrink: 0;
     transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    scroll-snap-align: start;
 }
 
 .reelContainer:hover {
